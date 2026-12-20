@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Christmas Presents Vault — Rian</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Instrument Serif & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg-cream: #F6F7F3;
+      --sage-accent: #8FA382;
+      --sage-light: #B2C3A6;
+      --obsidian: #121412;
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #040811;
+      color: var(--bg-cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      overscroll-behavior: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Refined Glass & Bento Surfaces */
+    .glass-surface {
+      background: rgba(12, 22, 42, 0.72);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-pill {
+      background: rgba(14, 24, 46, 0.78);
+      backdrop-filter: blur(14px) saturate(130%);
+      -webkit-backdrop-filter: blur(14px) saturate(130%);
+      border: 1px solid rgba(255, 255, 255, 0.17);
+      box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .bento-cream {
+      background: rgba(248, 249, 245, 0.98);
+      color: var(--obsidian);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.48);
+    }
+
+    img {
+      -webkit-user-drag: none;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .editorial-serif {
+      font-family: 'Instrument Serif', Georgia, serif;
+    }
+
+    /* Main Responsive Glass App Shell */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 100vh;
+      height: 100dvh;
+      max-height: 900px;
+      background: linear-gradient(180deg, #060C18 0%, #0A1529 50%, #0E1B32 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.12);
+    }
+
+    @media (min-width: 640px) {
+      .app-shell {
+        height: min(860px, 94dvh);
+        border-radius: 40px;
+      }
+    }
+
+    /* Sharp High-DPI 3D ASCII Canvas */
+    #ascii-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #ascii-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* Smooth GPU-Accelerated Screen Transitions */
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      padding: max(20px, env(safe-area-inset-top, 20px)) 18px max(24px, env(safe-area-inset-bottom, 24px)) 18px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      will-change: transform, opacity;
+      transition: transform 0.46s var(--ease-out-expo), opacity 0.34s ease, visibility 0.34s ease;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .screen.has-banner {
+      padding-top: calc(max(14px, env(safe-area-inset-top, 14px)) + 52px);
+    }
+
+    .screen::-webkit-scrollbar {
+      display: none;
+    }
+
+    .screen-hidden-right {
+      opacity: 0;
+      transform: translate3d(26px, 0, 0) scale(0.985);
+      visibility: hidden;
+      pointer-events: none !important;
+    }
+
+    .screen-hidden-left {
+      opacity: 0;
+      transform: translate3d(-26px, 0, 0) scale(0.985);
+      visibility: hidden;
+      pointer-events: none !important;
+    }
+
+    .screen-active {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      visibility: visible;
+    }
+
+    .screen-active .interactive,
+    .interactive {
+      pointer-events: auto;
+    }
+
+    /* Tactile Micro-interactions */
+    .tap-btn {
+      transition: transform 0.18s var(--ease-out-expo), background-color 0.2s ease, opacity 0.2s ease;
+    }
+    .tap-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Lock Shake Animation */
+    @keyframes lockShake {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      20% { transform: translate3d(-7px, 0, 0); }
+      40% { transform: translate3d(7px, 0, 0); }
+      60% { transform: translate3d(-4px, 0, 0); }
+      80% { transform: translate3d(4px, 0, 0); }
+    }
+    .animate-shake {
+      animation: lockShake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    /* Greeting Card Deck Slide Physics */
+    .card-stage {
+      touch-action: pan-y;
+    }
+
+    .greeting-slide-card {
+      background: rgba(248, 249, 245, 0.99);
+      color: var(--obsidian);
+      box-shadow: 0 24px 52px -16px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.5);
+      transition: transform 0.38s var(--ease-out-expo), opacity 0.28s ease;
+      will-change: transform, opacity;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .greeting-slide-card:active {
+      cursor: grabbing;
+    }
+
+    .greeting-slide-card.dragging {
+      transition: none;
+    }
+
+    /* Custom subtle scrollbar inside card message */
+    .msg-scroll::-webkit-scrollbar {
+      width: 3px;
+    }
+    .msg-scroll::-webkit-scrollbar-thumb {
+      background: rgba(20, 20, 20, 0.16);
+      border-radius: 99px;
+    }
+
+    .eq-bar {
+      transition: height 0.16s ease-out;
+    }
+
+    /* Cinematic Entrance Text Animation */
+    @keyframes entranceOverlayFade {
+      0% { opacity: 0; }
+      14% { opacity: 1; }
+      82% { opacity: 1; }
+      100% { opacity: 0; visibility: hidden; }
+    }
+
+    @keyframes entranceTextRise {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0) scale(0.96);
+        filter: blur(5px);
+      }
+      22% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+        filter: blur(0px);
+      }
+      80% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1.01);
+        filter: blur(0px);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(0, -12px, 0) scale(1.02);
+        filter: blur(4px);
+      }
+    }
+
+    .entrance-backdrop-active {
+      animation: entranceOverlayFade 2.8s var(--ease-out-expo) forwards;
+    }
+
+    .entrance-text-active {
+      animation: entranceTextRise 2.8s var(--ease-out-expo) forwards;
+    }
+
+    input, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell" id="app-shell">
+    <!-- Crisp High-DPI 3D ASCII Christmas Tree & Winter Snowfall Canvas -->
+    <canvas id="ascii-canvas"></canvas>
+
+    <!-- Native Audio Player (Unaltered 1.0x Pitch & Tempo, Autoplay Enabled) -->
+    <audio id="holiday-audio-el" preload="auto" autoplay playsinline loop></audio>
+
+    <!-- Cinematic Entrance Overlay -->
+    <div id="entrance-text-overlay" class="hidden pointer-events-none absolute inset-0 z-40 flex flex-col items-center justify-center px-6 text-center bg-[#060C18]/78 backdrop-blur-md">
+      <div id="entrance-text-inner" class="space-y-2.5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8FA382]/25 border border-[#8FA382]/50 text-[#C5D4BA] text-[11px] font-bold uppercase tracking-widest">
+          <span>Dec 25, 2026</span>
+          <span>•</span>
+          <span>Special Present</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+          Merry <span class="editorial-serif italic font-normal text-4xl sm:text-5xl text-[#B2C3A6]">Christmas</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-[#DDE3EB] font-medium max-w-[260px] mx-auto leading-relaxed">
+          A winter memory vault &amp; greeting cards made specially for you.
+        </p>
+        <div class="pt-1 editorial-serif italic text-2xl text-[#9FB392]">
+          — From Rian
+        </div>
+      </div>
+    </div>
+
+    <!-- Owner-Only Glass Control Bar (Strictly Hidden for Friends/Visitors) -->
+    <div id="preview-banner" class="hidden interactive absolute top-3.5 left-4 right-4 z-30 px-3.5 py-2 rounded-full glass-pill text-white flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="w-2 h-2 rounded-full bg-[#9FB392] animate-pulse shrink-0"></span>
+        <span class="font-bold text-[11px] tracking-tight truncate">Owner Mode</span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="triggerAudioUploadPicker()" class="tap-btn px-3 py-1 rounded-full bg-[#8FA382] hover:bg-[#B2C3A6] text-[#121412] font-bold text-[10px] cursor-pointer">
+          + Audio
+        </button>
+        <button type="button" onclick="exitPreviewMode()" class="tap-btn px-2.5 py-1 rounded-full bg-white/12 hover:bg-white/22 text-[#E5E9F0] text-[10px] font-semibold cursor-pointer">
+          Exit
+        </button>
+      </div>
+      <input id="audio-file-input" type="file" accept="audio/*" class="hidden" />
+    </div>
+
+    <!-- Floating Glass Toast -->
+    <div id="toast" class="pointer-events-none fixed top-6 left-1/2 -translate-x-1/2 z-50 opacity-0 -translate-y-3 transition-all duration-300 ease-out">
+      <div class="px-4 py-2 rounded-full glass-pill text-white text-xs font-semibold flex items-center gap-2 whitespace-nowrap">
+        <span class="w-2 h-2 rounded-full bg-[#9FB392]"></span>
+        <span id="toast-msg">Locked until Dec 25, 00:00 WIB</span>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 1: TIME-LOCK GATE & 3D ASCII WINTER TREE           -->
+    <!-- ========================================================= -->
+    <section id="screen-gate" class="screen screen-active justify-between">
+      <!-- Top Row: Date Pill & Subtle Glass Preview Trigger -->
+      <div class="flex items-center justify-between pt-1">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill">
+          <span class="w-2 h-2 rounded-full bg-[#9FB392]"></span>
+          <span class="text-xs font-bold tracking-tight text-white">Dec 25, 2026</span>
+        </div>
+
+        <button type="button" onclick="openOwnerModal()" id="preview-trigger-btn" aria-label="Owner Preview Mode" class="interactive tap-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full glass-pill text-white hover:bg-white/15 cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-[#B2C3A6]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span class="text-xs font-semibold tracking-tight">Preview</span>
+        </button>
+      </div>
+
+      <!-- Glass Hero Header Card with Crisp Countdown -->
+      <div class="interactive glass-surface rounded-[30px] p-4.5 text-center mt-2.5 px-4 py-4">
+        <h1 class="text-[26px] leading-[1.12] font-extrabold tracking-tight text-white">
+          Christmas <span class="editorial-serif italic font-normal text-[31px] text-[#B2C3A6]">Presents Vault</span>
+        </h1>
+        <p class="mt-1 text-xs text-[#E1E6EE] font-medium">
+          Written by <span class="font-bold text-white">Rian</span> for friends.
+        </p>
+
+        <div class="mt-3.5 grid grid-cols-4 gap-1.5 bg-[#F6F7F3] p-2 rounded-[22px] shadow-inner pointer-events-none">
+          <div class="py-1.5">
+            <div id="cd-days" class="text-[15px] font-extrabold text-[#121412] tabular-nums">04</div>
+            <div class="text-[9px] font-bold uppercase tracking-wider text-[#555A51]">Days</div>
+          </div>
+          <div class="py-1.5">
+            <div id="cd-hours" class="text-[15px] font-extrabold text-[#121412] tabular-nums">09</div>
+            <div class="text-[9px] font-bold uppercase tracking-wider text-[#555A51]">Hrs</div>
+          </div>
+          <div class="py-1.5">
+            <div id="cd-mins" class="text-[15px] font-extrabold text-[#121412] tabular-nums">20</div>
+            <div class="text-[9px] font-bold uppercase tracking-wider text-[#555A51]">Min</div>
+          </div>
+          <div class="py-1.5 bg-[#121412] rounded-[16px] text-[#F6F7F3]">
+            <div id="cd-secs" class="text-[15px] font-extrabold tabular-nums">00</div>
+            <div class="text-[9px] font-bold uppercase tracking-wider text-[#B2C3A6]">Sec</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex-1"></div>
+
+      <!-- Bottom Glass Pill Slider: Swipe or Tap to Unwrap -->
+      <div class="interactive pb-1">
+        <div id="swipe-track" class="relative h-[62px] w-full rounded-full glass-pill p-1.5 flex items-center justify-between overflow-hidden touch-none cursor-pointer">
+          <div id="swipe-fill" class="absolute left-0 top-0 bottom-0 w-0 rounded-full bg-[#8FA382]/38 pointer-events-none"></div>
+
+          <div id="swipe-knob" class="relative z-20 w-[50px] h-[50px] rounded-full bg-[#F8F9F5] text-[#121412] flex items-center justify-center shadow-lg cursor-grab active:cursor-grabbing touch-none will-change-transform">
+            <svg id="knob-icon" class="w-5 h-5 text-[#121412]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+
+          <span id="swipe-label" class="relative z-10 text-xs sm:text-sm font-semibold tracking-wide text-white pointer-events-none">
+            Swipe to Unwrap
+          </span>
+
+          <div class="relative z-10 w-[40px] h-[40px] rounded-full bg-[#8FA382]/25 text-[#B2C3A6] flex items-center justify-center mr-1 pointer-events-none">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <polyline points="13 17 18 12 13 7"></polyline>
+              <polyline points="6 17 11 12 6 7"></polyline>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 2: SWIPEABLE GREETING CARD DECK & TREE TOGGLE      -->
+    <!-- ========================================================= -->
+    <section id="screen-cards" class="screen screen-hidden-right justify-between">
+      <div class="interactive flex items-center justify-between pt-1 gap-2">
+        <button type="button" onclick="goToScreen('screen-gate')" aria-label="Back to gate" class="tap-btn w-10 h-10 rounded-full glass-pill text-white flex items-center justify-center hover:bg-white/15 shrink-0 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+
+        <div class="flex items-center p-1 rounded-full glass-pill">
+          <button type="button" id="tab-cards-btn" onclick="setDeckView('cards')" class="tap-btn px-3.5 py-1.5 rounded-full bg-[#8FA382] text-[#121412] text-[11px] font-bold cursor-pointer">
+            Greeting Cards
+          </button>
+          <button type="button" id="tab-tree-btn" onclick="setDeckView('tree')" class="tap-btn px-3.5 py-1.5 rounded-full text-white/85 hover:text-white text-[11px] font-semibold cursor-pointer">
+            3D Snow Tree
+          </button>
+        </div>
+
+        <button type="button" onclick="goToScreen('screen-gallery')" aria-label="All Memories" title="All Memories" class="tap-btn w-10 h-10 rounded-full glass-pill text-white flex items-center justify-center hover:bg-white/15 shrink-0 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Greeting Card Stack -->
+      <div id="cards-deck-wrapper" class="interactive card-stage relative flex-1 flex flex-col justify-center my-2.5">
+        <div id="active-greeting-card" class="greeting-slide-card rounded-[32px] p-3.5 flex flex-col justify-between h-full max-h-[540px]">
+          <div class="relative w-full h-[232px] rounded-[24px] overflow-hidden bg-[#E1E7DC] shrink-0">
+            <img id="card-photo" src="" alt="Christmas Memory" draggable="false" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-black/5 to-transparent pointer-events-none"></div>
+
+            <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#F8F9F5]/95 backdrop-blur-sm text-[11px] font-bold text-[#121412] shadow-sm">
+              <span id="card-date">Dec 25, 2026</span>
+            </div>
+
+            <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#121412]/85 backdrop-blur-sm text-[10px] font-bold text-white tabular-nums">
+              <span id="card-counter">1 / 3</span>
+            </div>
+
+            <div class="absolute bottom-3 left-3.5 right-3.5 text-white">
+              <p id="card-caption" class="text-xs font-semibold tracking-tight drop-shadow-sm line-clamp-1">
+                A season of gratitude &amp; warmth
+              </p>
+            </div>
+          </div>
+
+          <div class="flex-1 flex flex-col justify-between pt-4 px-1.5 pb-1">
+            <div>
+              <h2 id="card-title" class="text-[21px] font-extrabold tracking-tight text-[#121412] leading-snug">
+                Merry Christmas, My Friends
+              </h2>
+              <p id="card-message" class="msg-scroll mt-2 text-[13.5px] leading-[1.65] text-[#3F443C] max-h-[160px] overflow-y-auto pr-1">
+                Thank you for being part of my 2026 story.
+              </p>
+            </div>
+
+            <div class="pt-3 mt-2 border-t border-black/10 flex items-center justify-between">
+              <div>
+                <div class="text-[10px] uppercase tracking-widest font-bold text-[#6E7369]">Warmest wishes,</div>
+                <div class="editorial-serif italic text-[27px] leading-none text-[#121412] mt-0.5">From Rian</div>
+              </div>
+              <div class="w-8 h-8 rounded-full bg-[#8FA382]/20 flex items-center justify-center text-[#5A6E4E]">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fullscreen 3D Snow Tree Controls -->
+      <div id="tree-fullscreen-overlay" class="hidden flex-1 flex flex-col justify-end py-2">
+        <div class="interactive flex items-center justify-center gap-2 pb-2">
+          <button type="button" onclick="toggleHolidayMusic()" id="tree-music-btn" class="tap-btn px-4 py-2.5 rounded-full bg-[#8FA382] text-[#121412] text-xs font-bold shadow-md hover:bg-[#B2C3A6] cursor-pointer">
+            Play Music
+          </button>
+          <button type="button" onclick="replayTreeAnimation()" class="tap-btn px-4 py-2.5 rounded-full glass-pill text-white text-xs font-bold hover:bg-white/15 cursor-pointer">
+            Replay Build
+          </button>
+          <button type="button" onclick="toggleTreeSpin()" id="spin-toggle-btn" class="tap-btn px-4 py-2.5 rounded-full glass-pill text-white text-xs font-bold hover:bg-white/15 cursor-pointer">
+            Pause Orbit
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Deck Controls -->
+      <div id="cards-bottom-controls" class="interactive space-y-2.5 pt-1">
+        <div class="flex items-center justify-between">
+          <button type="button" onclick="prevSlide()" aria-label="Previous card" class="tap-btn w-11 h-11 rounded-full glass-pill text-white flex items-center justify-center hover:bg-white/15 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+
+          <div id="pagination-dots" class="flex items-center gap-1.5 glass-pill px-3.5 py-2.5 rounded-full"></div>
+
+          <button type="button" onclick="nextSlide()" aria-label="Next card" class="tap-btn w-11 h-11 rounded-full glass-pill text-white flex items-center justify-center hover:bg-white/15 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="toggleHolidayMusic()" id="music-pill" class="tap-btn flex-1 py-3 rounded-full bg-[#F8F9F5] text-[#121412] font-bold text-xs flex items-center justify-center gap-2 shadow-sm hover:bg-white cursor-pointer">
+            <span id="music-eq" class="inline-flex items-end gap-[2.5px] h-3">
+              <span class="eq-bar w-[2.5px] h-1.5 bg-[#8FA382] rounded-full"></span>
+              <span class="eq-bar w-[2.5px] h-2.5 bg-[#121412] rounded-full"></span>
+              <span class="eq-bar w-[2.5px] h-1.5 bg-[#8FA382] rounded-full"></span>
+            </span>
+            <span id="music-pill-text">Play Music</span>
+          </button>
+
+          <button type="button" onclick="goToScreen('screen-gallery')" class="tap-btn flex-1 py-3 rounded-full glass-pill text-white font-bold text-xs hover:bg-white/15 cursor-pointer">
+            All Memories
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 3: ALL MEMORIES & CARDS OVERVIEW                   -->
+    <!-- ========================================================= -->
+    <section id="screen-gallery" class="screen screen-hidden-right">
+      <div class="interactive flex items-center justify-between pt-1 pb-3">
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="goToScreen('screen-cards')" aria-label="Back to Greeting Deck" class="tap-btn w-10 h-10 rounded-full glass-pill text-white flex items-center justify-center hover:bg-white/15 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </button>
+          <div class="px-4 py-1.5 rounded-full glass-pill text-white">
+            <h2 class="text-xs font-extrabold tracking-tight leading-none">All Memories</h2>
+            <p id="gallery-count" class="text-[10px] font-semibold text-[#B2C3A6] mt-0.5">3 cards by Rian</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="gallery-grid" class="interactive grid grid-cols-1 gap-3.5 pb-6"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 1: OWNER PREVIEW PASSWORD MODAL                     -->
+    <!-- ========================================================= -->
+    <div id="owner-modal" class="hidden interactive fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-5">
+      <div id="owner-modal-card" class="w-full max-w-[345px] bento-cream rounded-[30px] p-6">
+        <div class="flex items-center justify-between">
+          <span class="px-3 py-1 rounded-full bg-[#8FA382]/30 text-[#121412] text-[11px] font-bold">Creator Access</span>
+          <button type="button" onclick="closeOwnerModal()" aria-label="Close modal" class="tap-btn w-8 h-8 rounded-full bg-black/10 flex items-center justify-center text-[#121412] text-xs font-bold hover:bg-black/15 cursor-pointer">✕</button>
+        </div>
+
+        <h3 class="mt-4 text-xl font-extrabold tracking-tight text-[#121412]">Owner Preview Mode</h3>
+        <p class="mt-1.5 text-xs text-[#555A51] leading-relaxed">
+          Enter your creator password to access private preview mode.
+        </p>
+
+        <form id="owner-password-form" onsubmit="verifyOwnerPassword(event)" class="mt-4">
+          <input
+            id="owner-password-input"
+            type="password"
+            placeholder="Enter password..."
+            autocomplete="off"
+            class="w-full px-4 py-3 rounded-2xl bg-white text-sm font-semibold text-[#121412] placeholder-[#8A8E85] border border-black/15 focus:outline-none focus:border-[#8FA382] transition"
+          />
+          <p id="owner-error" class="hidden mt-2 text-xs text-red-600 font-semibold">
+            Incorrect password. Please try again.
+          </p>
+
+          <button type="submit" class="tap-btn mt-4 w-full py-3.5 rounded-full bg-[#121412] text-[#F8F9F5] text-xs font-bold tracking-wide hover:bg-black cursor-pointer">
+            Unlock Preview
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDKs & High-DPI 60-90fps 3D ASCII Christmas Engine -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, onSnapshot, deleteDoc, doc, updateDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. HIGH-DPI 60-90FPS 3D ASCII CHRISTMAS TREE & WINTER SNOWFALL ENGINE
+    // =========================================================================
+    const canvas = document.getElementById("ascii-canvas");
+    const ctx = canvas.getContext("2d", { alpha: false });
+
+    const TAU = Math.PI * 2;
+    const TIERS = 7;
+    const TREE_H = 4.4;
+    const TREE_Y0 = 0.45;
+    const TREE_R0 = 2.15;
+    const DISC_R = 3.6;
+    const STAR_Y = 5.32;
+    const SCENE_YC = 2.65;
+    const CAM_DIST = 17.0;
+    const GLYPH_FONT = "700 10px 'JetBrains Mono', monospace";
+
+    const PALETTE = {
+      red: [240, 42, 52],
+      gold: [255, 198, 48],
+      blue: [60, 125, 255],
+      pink: [255, 128, 190],
+      purple: [172, 92, 240],
+      silver: [228, 236, 252],
+      teal: [42, 218, 204],
+      green: [38, 182, 74],
+      orange: [255, 132, 38],
+      white: [250, 252, 255]
+    };
+
+    const RAMP = [".", ":", "-", "+", "=", "*", "x", "o", "0", "8", "&", "@"];
+    const RAMP_N = ["/", "\\", "|", "^", "v", "Y", "V", "A", "#", "W", "M", "%"];
+    const RAMP_O = ["o", "0", "O", "@", "8", "#"];
+
+    let seed = 2027;
+    function rand() {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+
+    const points = [];
+    const confettiParticles = [];
+
+    function addPoint(x, y, z, nx, ny, nz, r, g, b, t0, dur, ax, ay, az, scale, dyDrop, spec, emit, tw, sway, kind) {
+      const nl = Math.hypot(nx, ny, nz) || 1;
+      points.push({
+        x, y, z,
+        nx: nx / nl, ny: ny / nl, nz: nz / nl,
+        r, g, b,
+        t0, dur,
+        ax, ay, az,
+        scale, dyDrop,
+        spec, emit, tw, sway,
+        kind,
+        twp: rand() * TAU
+      });
+    }
+
+    function tierParams(k) {
+      const dy = TREE_H / TIERS;
+      const rb = TREE_R0 * (1 - (0.93 * k) / TIERS);
+      const yb = TREE_Y0 + k * dy;
+      const yt = yb + 1.55 * dy;
+      const rt = k < TIERS - 1 ? 0.5 * rb : 0.04;
+      return { rb, rt, yb, yt };
+    }
+
+    function tierSurface(k, th, f) {
+      const { rb, rt, yb, yt } = tierParams(k);
+      const r = rt + (rb - rt) * f;
+      let scal = 1 + 0.06 * Math.sin(th * 11 + k * 1.9) * f * f;
+      const bm = 0.5 + 0.5 * Math.cos(th * (12 + 2 * k) + k * 0.9);
+      scal *= 1 + 0.14 * bm * bm * Math.pow(f, 1.5);
+      const y = yt + (yb - yt) * f - 0.16 * Math.pow(f, 3) - 0.10 * f * bm;
+      const rr = r * scal;
+      return {
+        x: rr * Math.cos(th),
+        y,
+        z: rr * Math.sin(th),
+        nx: Math.cos(th) * (yt - yb),
+        ny: rb - rt,
+        nz: Math.sin(th) * (yt - yb),
+        bm
+      };
+    }
+
+    function buildPointCloud() {
+      points.length = 0;
+      seed = 2027;
+
+      // 1. Base Rug & Tree Skirt
+      for (let i = 0; i < 380; i++) {
+        const r = DISC_R * Math.sqrt(rand());
+        const th = rand() * TAU;
+        const x = r * Math.cos(th);
+        const z = r * Math.sin(th);
+        const y = 0.08 + 0.015 * Math.sin(r * 6);
+        let col = [215, 228, 248];
+        if (r < 2.2) col = [235, 238, 248];
+        if (r > 2.75 && r < 2.92) col = PALETTE.gold;
+        else if (r > 3.35) col = [40, 115, 78];
+        addPoint(x, y, z, 0, 1, 0, col[0], col[1], col[2], rand() * 0.3, 0.7, 0, 0.05, 0, true, 0, 0.12, 0.06, 0, 0, 0);
+      }
+
+      // 2. Trunk
+      for (let i = 0; i < 120; i++) {
+        const th = rand() * TAU;
+        const y = 0.1 + rand() * 0.9;
+        const shade = 0.34 + 0.18 * rand();
+        addPoint(0.24 * Math.cos(th), y, 0.24 * Math.sin(th), Math.cos(th), 0, Math.sin(th),
+          255 * shade, 140 * shade, 65 * shade, 0.35, 0.5, 0, 0.1, 0, true, 0, 0, 0, 0, 0, 0);
+      }
+
+      // 3. 7-Tiered Pine Needles
+      for (let k = 0; k < TIERS; k++) {
+        const { rb, rt, yb, yt } = tierParams(k);
+        const area = Math.PI * (rb + rt) * Math.hypot(rb - rt, yt - yb);
+        const count = Math.floor(84 * area);
+        for (let i = 0; i < count; i++) {
+          const r = Math.sqrt(rt * rt + rand() * (rb * rb - rt * rt));
+          const f = (r - rt) / Math.max(rb - rt, 1e-6);
+          const th = rand() * TAU;
+          const surf = tierSurface(k, th, f);
+          if (surf.bm < 0.22 && f > 0.70 && rand() < 0.55) continue;
+
+          const nl = rand() * 0.10 * (0.4 + f);
+          const px = surf.x + Math.cos(th) * nl;
+          const py = surf.y - 0.55 * nl;
+          const pz = surf.z + Math.sin(th) * nl;
+
+          const shade = Math.pow(rand(), 1.35);
+          let cr = (0.04 + 0.10 * rand()) * 255;
+          let cg = (0.40 + 0.58 * shade) * 255;
+          let cb = (0.07 + 0.11 * rand()) * 255;
+          const mult = (0.64 + 0.52 * Math.pow(surf.bm, 0.8)) * (0.58 + 0.42 * Math.pow(f, 0.6));
+          cr *= mult; cg *= mult; cb *= mult;
+
+          if (rand() < 0.12 * Math.pow(f, 2.0)) {
+            cr = 242; cg = 248; cb = 255;
+          }
+          addPoint(px, py, pz, surf.nx, surf.ny, surf.nz, cr, cg, cb,
+            0.4 + 0.32 * k + rand() * 0.12, 0.65, 0, yb, 0, true, 0, 0, 0, 0, 0, 1);
+        }
+      }
+
+      // 4. Red & Gold Spiral Garland
+      const dy = TREE_H / TIERS;
+      for (let i = 0; i < 340; i++) {
+        const s = rand() * 0.985;
+        const ang = s * TAU * 8;
+        const y = TREE_Y0 + 0.18 + s * (TREE_H * 0.97);
+        const w = 0.5 - 0.5 * Math.cos((TAU * (y - TREE_Y0)) / dy);
+        const R = Math.max(0.05, TREE_R0 * (1 - (0.93 * (y - TREE_Y0)) / TREE_H)) * (1 - 0.14 * w) + 0.055;
+        const col = i % 5 === 0 ? PALETTE.gold : PALETTE.red;
+        addPoint(R * Math.cos(ang), y, R * Math.sin(ang), Math.cos(ang), 0.2, Math.sin(ang),
+          col[0], col[1], col[2], 2.2 + 1.4 * s, 0.22, 0, y, 0, false, 0, 0.65, 0.16, 0, 0, 0);
+      }
+
+      // 5. Specular Ornaments & Fairy Lights
+      const ornKeys = ["red", "gold", "blue", "pink", "purple", "silver", "teal", "orange"];
+      let ornIdx = 0;
+      for (let k = 0; k < TIERS; k++) {
+        const rb = tierParams(k).rb;
+        const cnt = Math.floor(1.4 + (3.8 * rb) / TREE_R0);
+        for (let j = 0; j < cnt; j++) {
+          const th = rand() * TAU;
+          const f = 0.35 + rand() * 0.6;
+          const surf = tierSurface(k, th, f);
+          const br = (0.17 + 0.05 * rand()) * (0.64 + (0.36 * rb) / TREE_R0);
+          const nl = Math.hypot(surf.nx, surf.ny, surf.nz) || 1;
+          const cx = surf.x + (surf.nx / nl) * br;
+          const cy = surf.y + (surf.ny / nl) * br - br * 0.32;
+          const cz = surf.z + (surf.nz / nl) * br;
+          const col = PALETTE[ornKeys[Math.floor(rand() * ornKeys.length)]];
+          const t0 = 3.2 + 0.06 * ornIdx++;
+
+          for (let p = 0; p < 14; p++) {
+            const u = rand() * TAU;
+            const v = Math.acos(2 * rand() - 1);
+            const ux = Math.sin(v) * Math.cos(u);
+            const uy = Math.cos(v);
+            const uz = Math.sin(v) * Math.sin(u);
+            addPoint(cx + br * ux, cy + br * uy, cz + br * uz, ux, uy, uz,
+              col[0], col[1], col[2], t0, 0.45, cx, cy, cz, true, 0, 0.95, 0.14, 0, 0.02, 2);
+          }
+        }
+      }
+
+      const lampCols = [
+        [255, 224, 112], [255, 72, 72], [92, 172, 255], [112, 255, 132], [255, 138, 240]
+      ];
+      for (let li = 0; li < 60; li++) {
+        const k = Math.floor(rand() * TIERS);
+        const th = rand() * TAU;
+        const f = 0.65 + rand() * 0.35;
+        const surf = tierSurface(k, th, f);
+        const col = lampCols[li % lampCols.length];
+        addPoint(surf.x * 1.03, surf.y, surf.z * 1.03, surf.nx, surf.ny, surf.nz,
+          col[0], col[1], col[2], 4.0 + li * 0.015, 0.25, 0, surf.y, 0, false, 0, 0, 0.95, 2.2 + rand() * 3.0, 0, 2);
+      }
+
+      // 6. Top Star
+      for (let i = 0; i < 85; i++) {
+        const a = (i / 85) * TAU;
+        const r = (i % 2 === 0 ? 0.36 : 0.15) * (0.25 + 0.75 * rand());
+        const zOff = (rand() - 0.5) * 0.13;
+        addPoint(r * Math.cos(a), STAR_Y + r * Math.sin(a), zOff, 0, 0, zOff >= 0 ? 1 : -1,
+          255, 215, 65, 3.1, 0.65, 0, STAR_Y, 0, true, 0, 0.7, 0.85, 2.2, 0, 2);
+      }
+
+      // 7. Gift Boxes around Base
+      const giftSpecs = [
+        [28, 2.85, 0.70, PALETTE.red, PALETTE.gold, 4.4],
+        [95, 2.95, 0.62, PALETTE.blue, PALETTE.silver, 4.7],
+        [165, 2.85, 0.74, PALETTE.green, PALETTE.red, 5.0],
+        [235, 2.95, 0.64, PALETTE.purple, PALETTE.gold, 5.3],
+        [305, 2.85, 0.68, PALETTE.teal, PALETTE.gold, 5.6]
+      ];
+      giftSpecs.forEach(([deg, rad, sz, c1, c2, t0]) => {
+        const a = (deg * Math.PI) / 180;
+        const bx = rad * Math.cos(a);
+        const bz = rad * Math.sin(a);
+        const hs = sz * 0.5;
+        for (let i = 0; i < 75; i++) {
+          const u = (rand() - 0.5) * sz;
+          const v = rand() * sz;
+          const face = i % 5;
+          let lx = 0, ly = v, lz = 0, nx = 0, ny = 0, nz = 0;
+          if (face === 0) { lx = u; ly = sz; lz = (rand() - 0.5) * sz; ny = 1; }
+          else if (face === 1) { lx = u; lz = hs; nz = 1; }
+          else if (face === 2) { lx = u; lz = -hs; nz = -1; }
+          else if (face === 3) { lx = hs; lz = u; nx = 1; }
+          else { lx = -hs; lz = u; nx = -1; }
+          const col = (Math.abs(lx) < 0.08 || Math.abs(lz) < 0.08) ? c2 : c1;
+          addPoint(bx + lx, 0.1 + ly, bz + lz, nx, ny, nz, col[0], col[1], col[2],
+            t0, 0.75, bx, 0.1, bz, false, 4.2, 0.25, 0.05, 0, 0, 0);
+        }
+      });
+    }
+    buildPointCloud();
+
+    const snowflakes = Array.from({ length: 48 }, (_, i) => ({
+      x: (i * 97) % 440,
+      y: (i * 53) % 900,
+      speed: 20 + (i % 5) * 8,
+      drift: 0.34 + (i % 4) * 0.18,
+      phase: i * 0.7,
+      glyph: ["*", "+", ".", "o"][i % 4],
+      alpha: 0.32 + (i % 5) * 0.13
+    }));
+
+    let animTime = 0;
+    let lastFrameMs = performance.now();
+    let yaw = 0.35;
+    let pitch = 0.31;
+    let yawVel = 0.33;
+    let isSpinning = true;
+    let isCanvasDragging = false;
+    let dragLastX = 0;
+    let dragLastY = 0;
+    const projectedPool = [];
+
+    canvas.addEventListener("pointerdown", (e) => {
+      isCanvasDragging = true;
+      dragLastX = e.clientX;
+      dragLastY = e.clientY;
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!isCanvasDragging) return;
+      const dx = -(e.clientX - dragLastX) * 0.01;
+      yaw += dx;
+      yawVel = dx * 22;
+      pitch = Math.max(-0.15, Math.min(0.95, pitch + (e.clientY - dragLastY) * 0.005));
+      dragLastX = e.clientX;
+      dragLastY = e.clientY;
+    });
+    function stopCanvasDrag() { isCanvasDragging = false; }
+    canvas.addEventListener("pointerup", stopCanvasDrag);
+    canvas.addEventListener("pointercancel", stopCanvasDrag);
+
+    function easeBack(u) {
+      const c1 = 1.70158;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2);
+    }
+
+    function triggerConfettiBurst() {
+      const cols = ["#F8F9F5", "#8FA382", "#B2C3A6", "#FBBF24", "#EF4444"];
+      for (let i = 0; i < 55; i++) {
+        const ang = rand() * TAU;
+        const spd = 90 + rand() * 220;
+        confettiParticles.push({
+          x: cachedW * 0.5,
+          y: cachedH * 0.52,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 110,
+          life: 1.0,
+          ch: ["*", "+", "o", "•"][i % 4],
+          col: cols[i % cols.length]
+        });
+      }
+    }
+
+    window.replayTreeAnimation = function () {
+      animTime = 0;
+    };
+
+    window.toggleTreeSpin = function () {
+      isSpinning = !isSpinning;
+      const btn = document.getElementById("spin-toggle-btn");
+      if (btn) btn.textContent = isSpinning ? "Pause Orbit" : "Resume Orbit";
+    };
+
+    // Cached High-DPI dimensions & gradients for butter-smooth FPS
+    let cachedW = 0;
+    let cachedH = 0;
+    let cachedDpr = 1;
+    let cachedBgGrad = null;
+    let cachedMoonGrad = null;
+    let cachedMoonX = 0;
+    let cachedMoonY = 0;
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = canvas.clientWidth || 440;
+      const h = canvas.clientHeight || 860;
+      if (cachedW !== w || cachedH !== h || cachedDpr !== dpr) {
+        cachedW = w;
+        cachedH = h;
+        cachedDpr = dpr;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = GLYPH_FONT;
+
+        cachedBgGrad = ctx.createLinearGradient(0, 0, 0, h);
+        cachedBgGrad.addColorStop(0, "#060C18");
+        cachedBgGrad.addColorStop(0.5, "#0A1529");
+        cachedBgGrad.addColorStop(1, "#0E1B32");
+
+        cachedMoonX = w * 0.8;
+        cachedMoonY = h * 0.16;
+        cachedMoonGrad = ctx.createRadialGradient(cachedMoonX, cachedMoonY, 4, cachedMoonX, cachedMoonY, 86);
+        cachedMoonGrad.addColorStop(0, "rgba(248, 249, 245, 0.22)");
+        cachedMoonGrad.addColorStop(1, "rgba(248, 249, 245, 0)");
+      }
+    }
+
+    function renderLoop(nowMs) {
+      const dt = Math.min(0.05, (nowMs - lastFrameMs) / 1000);
+      lastFrameMs = nowMs;
+      animTime += dt;
+      if (!isCanvasDragging) {
+        const goalVel = isSpinning ? 0.33 : 0.0;
+        yawVel += (goalVel - yawVel) * (1 - Math.exp(-6 * dt));
+        yaw += yawVel * dt;
+      }
+
+      resizeCanvas();
+      const W = cachedW;
+      const H = cachedH;
+
+      ctx.fillStyle = cachedBgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.fillStyle = cachedMoonGrad;
+      ctx.beginPath();
+      ctx.arc(cachedMoonX, cachedMoonY, 86, 0, TAU);
+      ctx.fill();
+
+      ctx.font = GLYPH_FONT;
+      for (let i = 0; i < snowflakes.length; i++) {
+        const sf = snowflakes[i];
+        sf.y = (sf.y + sf.speed * dt) % H;
+        const sx = (sf.x + Math.sin(animTime * sf.drift + sf.phase) * 18 + W) % W;
+        ctx.fillStyle = `rgba(235, 242, 255, ${sf.alpha})`;
+        ctx.fillText(sf.glyph, sx, sf.y);
+      }
+
+      const cyw = Math.cos(yaw), syw = Math.sin(yaw);
+      const cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const scaleProj = Math.min((0.72 * W) / (2 * DISC_R), (0.50 * H) / 6.2);
+      const cx = W * 0.5;
+      const cy = H * 0.60;
+      let pCount = 0;
+
+      for (let i = 0; i < points.length; i++) {
+        const pt = points[i];
+        if (animTime < pt.t0) continue;
+        const u = Math.min(1, (animTime - pt.t0) / pt.dur);
+        const s = pt.scale ? easeBack(u) : 1.0;
+
+        let px = pt.ax + (pt.x - pt.ax) * s;
+        let py = pt.ay + (pt.y - pt.ay) * s;
+        let pz = pt.az + (pt.z - pt.az) * s;
+
+        if (pt.dyDrop > 0 && u < 1) {
+          py += pt.dyDrop * Math.pow(1 - u, 2) * Math.abs(Math.cos(u * 2.5 * Math.PI));
+        }
+        if (pt.sway > 0) {
+          const ph = animTime * 1.8 + pt.ax * 7 + pt.az * 5;
+          px += pt.sway * Math.sin(ph);
+          pz += pt.sway * Math.cos(ph * 0.8);
+        }
+
+        const rx = px * cyw + pz * syw;
+        const rz0 = -px * syw + pz * cyw;
+        const ry0 = py - SCENE_YC;
+        const ry = ry0 * cp - rz0 * sp;
+        const rz = ry0 * sp + rz0 * cp;
+
+        const f = CAM_DIST / (CAM_DIST - rz);
+        const sx = cx + rx * scaleProj * f;
+        const sy = cy - ry * scaleProj * f;
+        if (sx < -12 || sx > W + 12 || sy < -12 || sy > H + 12) continue;
+
+        let slot = projectedPool[pCount];
+        if (!slot) {
+          slot = { pt: null, sx: 0, sy: 0, rz: 0 };
+          projectedPool[pCount] = slot;
+        }
+        slot.pt = pt;
+        slot.sx = sx;
+        slot.sy = sy;
+        slot.rz = rz;
+        pCount++;
+      }
+
+      if (projectedPool.length > pCount) {
+        projectedPool.length = pCount;
+      }
+      projectedPool.sort((a, b) => a.rz - b.rz);
+
+      for (let i = 0; i < pCount; i++) {
+        const { pt, sx, sy, rz } = projectedPool[i];
+        const nx = pt.nx * cyw + pt.nz * syw;
+        const nz0 = -pt.nx * syw + pt.nz * cyw;
+        const ny = pt.ny * cp - nz0 * sp;
+        const nz = pt.ny * sp + nz0 * cp;
+
+        const nl = -0.45 * nx + 0.62 * ny + 0.64 * nz;
+        const dif = Math.max(0, nl);
+        const fil = Math.max(0, 0.88 * nx + 0.12 * ny - 0.41 * nz);
+        let lum = 0.36 + 0.96 * dif + 0.24 * fil;
+        const specTerm = Math.pow(Math.max(0, 2 * nl * nz - 0.64), 22) * pt.spec * 210;
+        const tw = pt.tw > 0 ? 0.32 + 0.68 * Math.pow(0.5 + 0.5 * Math.sin(animTime * pt.tw + pt.twp), 1.5) : 1.0;
+        lum += pt.emit * tw;
+        const dim = Math.max(0.58, Math.min(1.12, 0.92 + 0.05 * rz)) * 1.16;
+
+        const r = Math.min(255, ((pt.r * lum + specTerm) * dim) | 0);
+        const g = Math.min(255, ((pt.g * lum + specTerm) * dim) | 0);
+        const b = Math.min(255, ((pt.b * lum + specTerm) * dim) | 0);
+        const luma = (0.3 * r + 0.59 * g + 0.11 * b) / 255;
+        if (luma < 0.055) continue;
+
+        const ramp = pt.kind === 2 ? RAMP_O : (pt.kind === 1 ? RAMP_N : RAMP);
+        const idxRamp = Math.min(ramp.length - 1, ((luma * ramp.length) | 0) + (((sx + sy) | 0) & 1));
+        const ch = ramp[Math.min(ramp.length - 1, idxRamp)];
+
+        ctx.fillStyle = `rgb(${r},${g},${b})`;
+        ctx.fillText(ch, sx, sy);
+      }
+
+      for (let i = confettiParticles.length - 1; i >= 0; i--) {
+        const cpItem = confettiParticles[i];
+        cpItem.x += cpItem.vx * dt;
+        cpItem.y += cpItem.vy * dt;
+        cpItem.vy += 320 * dt;
+        cpItem.life -= dt * 0.9;
+        if (cpItem.life <= 0) {
+          confettiParticles.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = Math.max(0, cpItem.life);
+        ctx.fillStyle = cpItem.col;
+        ctx.fillText(cpItem.ch, cpItem.x, cpItem.y);
+      }
+      ctx.globalAlpha = 1;
+
+      requestAnimationFrame(renderLoop);
+    }
+    requestAnimationFrame(renderLoop);
+
+    // =========================================================================
+    // 2. TIME-LOCK COUNTDOWN & OWNER PREVIEW MODE (albet28)
+    // =========================================================================
+    const TARGET_UTC_MS = Date.UTC(2026, 11, 24, 17, 0, 0); // Dec 25, 2026 00:00 WIB (UTC+7)
+    const OWNER_KEY = "albet28";
+    const SESSION_PREVIEW_FLAG = "rian_christmas_preview_albet28";
+    let isPreviewMode = false;
+    let userManuallyPaused = false;
+
+    function isVaultUnlocked() {
+      return isPreviewMode || Date.now() >= TARGET_UTC_MS;
+    }
+
+    function updateCountdownClock() {
+      const diff = TARGET_UTC_MS - Date.now();
+      const cdDays = document.getElementById("cd-days");
+      const cdHours = document.getElementById("cd-hours");
+      const cdMins = document.getElementById("cd-mins");
+      const cdSecs = document.getElementById("cd-secs");
+      const swipeLabel = document.getElementById("swipe-label");
+      const knobIcon = document.getElementById("knob-icon");
+
+      if (diff <= 0) {
+        if (cdDays) cdDays.textContent = "00";
+        if (cdHours) cdHours.textContent = "00";
+        if (cdMins) cdMins.textContent = "00";
+        if (cdSecs) cdSecs.textContent = "00";
+      } else {
+        const totalSec = Math.floor(diff / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+        if (cdDays) cdDays.textContent = String(days).padStart(2, "0");
+        if (cdHours) cdHours.textContent = String(hours).padStart(2, "0");
+        if (cdMins) cdMins.textContent = String(mins).padStart(2, "0");
+        if (cdSecs) cdSecs.textContent = String(secs).padStart(2, "0");
+      }
+
+      if (isVaultUnlocked()) {
+        if (swipeLabel) swipeLabel.textContent = "Swipe or Tap to Open";
+        if (knobIcon) {
+          knobIcon.innerHTML = `<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path>`;
+        }
+      } else {
+        if (swipeLabel) swipeLabel.textContent = "Swipe to Unwrap";
+        if (knobIcon) {
+          knobIcon.innerHTML = `<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>`;
+        }
+      }
+    }
+    setInterval(updateCountdownClock, 250);
+    updateCountdownClock();
+
+    function applyPreviewUIState() {
+      const banner = document.getElementById("preview-banner");
+      const triggerBtn = document.getElementById("preview-trigger-btn");
+      const screens = document.querySelectorAll(".screen");
+
+      if (isPreviewMode) {
+        banner?.classList.remove("hidden");
+        triggerBtn?.classList.add("hidden");
+        screens.forEach((s) => s.classList.add("has-banner"));
+      } else {
+        banner?.classList.add("hidden");
+        triggerBtn?.classList.remove("hidden");
+        screens.forEach((s) => s.classList.remove("has-banner"));
+      }
+      updateCountdownClock();
+      renderGallery();
+    }
+
+    function activatePreviewMode(autoEnter = false) {
+      isPreviewMode = true;
+      try { sessionStorage.setItem(SESSION_PREVIEW_FLAG, "1"); } catch (e) {}
+      applyPreviewUIState();
+      attemptAutoplayOnEntry();
+      if (autoEnter) {
+        enterVaultCards();
+      }
+    }
+
+    window.openOwnerModal = function () {
+      const modal = document.getElementById("owner-modal");
+      const input = document.getElementById("owner-password-input");
+      const err = document.getElementById("owner-error");
+      if (!modal) return;
+      err?.classList.add("hidden");
+      if (input) input.value = "";
+      modal.classList.remove("hidden");
+      setTimeout(() => input?.focus(), 60);
+    };
+
+    window.closeOwnerModal = function () {
+      document.getElementById("owner-modal")?.classList.add("hidden");
+    };
+
+    window.verifyOwnerPassword = function (e) {
+      e.preventDefault();
+      const input = document.getElementById("owner-password-input");
+      const err = document.getElementById("owner-error");
+      const card = document.getElementById("owner-modal-card");
+      const val = (input?.value || "").trim();
+
+      if (val === OWNER_KEY) {
+        closeOwnerModal();
+        activatePreviewMode(true);
+        showToast("Owner Mode unlocked");
+      } else {
+        err?.classList.remove("hidden");
+        if (card) {
+          card.classList.remove("animate-shake");
+          void card.offsetWidth;
+          card.classList.add("animate-shake");
+        }
+      }
+    };
+
+    window.exitPreviewMode = function () {
+      isPreviewMode = false;
+      try { sessionStorage.removeItem(SESSION_PREVIEW_FLAG); } catch (e) {}
+      applyPreviewUIState();
+      goToScreen("screen-gate");
+      showToast("Exited Owner Mode");
+    };
+
+    (function checkInitialPreviewSession() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("unlock") === OWNER_KEY || sessionStorage.getItem(SESSION_PREVIEW_FLAG) === "1") {
+          isPreviewMode = true;
+          applyPreviewUIState();
+        }
+      } catch (e) {}
+    })();
+
+    // =========================================================================
+    // 3. SWIPE-TO-UNWRAP PILL SLIDER
+    // =========================================================================
+    const swipeTrack = document.getElementById("swipe-track");
+    const swipeKnob = document.getElementById("swipe-knob");
+    const swipeFill = document.getElementById("swipe-fill");
+    let isSliderDragging = false;
+    let activeSliderPointerId = null;
+    let sliderStartX = 0;
+    let sliderCurrentX = 0;
+    let sliderMaxDrag = 0;
+
+    function getSliderMaxX() {
+      return Math.max(120, swipeTrack.clientWidth - swipeKnob.clientWidth - 12);
+    }
+
+    function setSliderX(x) {
+      const clamped = Math.max(0, Math.min(getSliderMaxX(), x));
+      sliderCurrentX = clamped;
+      swipeKnob.style.transform = `translate3d(${clamped}px, 0, 0)`;
+      swipeFill.style.width = `${clamped + swipeKnob.clientWidth}px`;
+    }
+
+    function enterVaultCards() {
+      swipeKnob.style.transition = "transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)";
+      swipeFill.style.transition = "width 0.28s cubic-bezier(0.22, 1, 0.36, 1)";
+      setSliderX(getSliderMaxX());
+      triggerConfettiBurst();
+      attemptAutoplayOnEntry();
+      setTimeout(() => {
+        goToScreen("screen-cards");
+        playEntranceTextAnimation();
+        setSliderX(0);
+      }, 180);
+    }
+
+    function bounceLockedSlider() {
+      swipeKnob.style.transition = "transform 0.34s cubic-bezier(0.22, 1, 0.36, 1)";
+      swipeFill.style.transition = "width 0.34s cubic-bezier(0.22, 1, 0.36, 1)";
+      setSliderX(0);
+      swipeTrack.classList.remove("animate-shake");
+      void swipeTrack.offsetWidth;
+      swipeTrack.classList.add("animate-shake");
+      showToast("Locked until Dec 25, 2026 • 00:00 WIB");
+    }
+
+    swipeKnob.addEventListener("pointerdown", (e) => {
+      e.stopPropagation();
+      isSliderDragging = true;
+      activeSliderPointerId = e.pointerId;
+      sliderStartX = e.clientX - sliderCurrentX;
+      sliderMaxDrag = 0;
+      swipeKnob.style.transition = "none";
+      swipeFill.style.transition = "none";
+      try { swipeKnob.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!isSliderDragging || (activeSliderPointerId !== null && e.pointerId !== activeSliderPointerId)) return;
+      const nextX = e.clientX - sliderStartX;
+      sliderMaxDrag = Math.max(sliderMaxDrag, Math.abs(nextX));
+      setSliderX(nextX);
+    });
+
+    function finishSliderDrag(e) {
+      if (!isSliderDragging) return;
+      if (e && activeSliderPointerId !== null && e.pointerId !== activeSliderPointerId) return;
+      isSliderDragging = false;
+      activeSliderPointerId = null;
+      const ratio = sliderCurrentX / getSliderMaxX();
+      if (isVaultUnlocked()) {
+        if (ratio >= 0.45 || sliderMaxDrag < 8) {
+          enterVaultCards();
+        } else {
+          swipeKnob.style.transition = "transform 0.28s ease";
+          swipeFill.style.transition = "width 0.28s ease";
+          setSliderX(0);
+        }
+      } else {
+        bounceLockedSlider();
+      }
+    }
+    window.addEventListener("pointerup", finishSliderDrag);
+    window.addEventListener("pointercancel", finishSliderDrag);
+
+    swipeTrack.addEventListener("click", () => {
+      if (sliderMaxDrag >= 8) return;
+      if (isVaultUnlocked()) enterVaultCards();
+      else bounceLockedSlider();
+    });
+
+    // =========================================================================
+    // 4. REAL-TIME FIREBASE SYNC (GREETING CARDS + OWNER AUDIO BROADCAST)
+    // =========================================================================
+    function createWinterArtDataUrl(variant) {
+      const c = document.createElement("canvas");
+      c.width = 540;
+      c.height = 345;
+      const cctx = c.getContext("2d");
+
+      const backdrops = [
+        { top: "#F8FAF6", bottom: "#E7ECE2", glow: "rgba(143, 163, 130, 0.22)" },
+        { top: "#FAF8F5", bottom: "#EFE8DE", glow: "rgba(251, 191, 36, 0.18)" },
+        { top: "#F5F8FA", bottom: "#E2ECF2", glow: "rgba(50, 115, 250, 0.16)" }
+      ];
+      const bg = backdrops[variant % backdrops.length];
+      const grad = cctx.createLinearGradient(0, 0, 0, 345);
+      grad.addColorStop(0, bg.top);
+      grad.addColorStop(1, bg.bottom);
+      cctx.fillStyle = grad;
+      cctx.fillRect(0, 0, 540, 345);
+
+      const glowGrad = cctx.createRadialGradient(270, 172, 16, 270, 172, 165);
+      glowGrad.addColorStop(0, bg.glow);
+      glowGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+      cctx.fillStyle = glowGrad;
+      cctx.fillRect(0, 0, 540, 345);
+
+      cctx.imageSmoothingEnabled = false;
+
+      function px(x, y, w, h, color) {
+        cctx.fillStyle = color;
+        cctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+      }
+
+      const mode = variant % 3;
+
+      if (mode === 0) {
+        const ox = 165, oy = 68, s = 7;
+        px(ox + 4 * s, oy + 7 * s, 22 * s, 17 * s, "#141414");
+        px(ox + 5 * s, oy + 8 * s, 20 * s, 15 * s, "#FFFFFF");
+        px(ox + 12 * s, oy + 8 * s, 2 * s, 3 * s, "#A7B0B8");
+        px(ox + 15 * s, oy + 8 * s, 2 * s, 3 * s, "#A7B0B8");
+        px(ox + 18 * s, oy + 8 * s, 2 * s, 3 * s, "#A7B0B8");
+        px(ox + 11 * s, oy + 1 * s, 8 * s, 8 * s, "#991B1B");
+        px(ox + 7 * s, oy + 2 * s, 6 * s, 5 * s, "#DC2626");
+        px(ox + 17 * s, oy + 2 * s, 6 * s, 5 * s, "#DC2626");
+        px(ox + 13 * s, oy + 4 * s, 4 * s, 4 * s, "#EF4444");
+        px(ox + 12 * s, oy + 8 * s, 6 * s, 4 * s, "#16A34A");
+        px(ox + 1 * s, oy + 13 * s, 4 * s, 1.4 * s, "#141414");
+        px(ox + 1.5 * s, oy + 15.5 * s, 3.5 * s, 1.4 * s, "#141414");
+        px(ox + 25 * s, oy + 13 * s, 4 * s, 1.4 * s, "#141414");
+        px(ox + 25 * s, oy + 15.5 * s, 3.5 * s, 1.4 * s, "#141414");
+        px(ox + 6 * s, oy + 16 * s, 3 * s, 2.2 * s, "#F9A8D4");
+        px(ox + 21 * s, oy + 16 * s, 3 * s, 2.2 * s, "#F9A8D4");
+        px(ox + 10 * s, oy + 16 * s, 2 * s, 2 * s, "#141414");
+        px(ox + 18 * s, oy + 16 * s, 2 * s, 2 * s, "#141414");
+        px(ox + 13 * s, oy + 17 * s, 4 * s, 1.5 * s, "#141414");
+        px(ox + 5 * s, oy + 21 * s, 20 * s, 11 * s, "#141414");
+        px(ox + 6 * s, oy + 22 * s, 18 * s, 9 * s, "#16A34A");
+        px(ox + 13 * s, oy + 22 * s, 4 * s, 9 * s, "#DC2626");
+        px(ox + 6 * s, oy + 25 * s, 18 * s, 3 * s, "#DC2626");
+        px(ox + 3 * s, oy + 23 * s, 2.5 * s, 4 * s, "#141414");
+        px(ox + 24.5 * s, oy + 23 * s, 2.5 * s, 4 * s, "#141414");
+        px(ox + 8 * s, oy + 32 * s, 3.5 * s, 2.5 * s, "#141414");
+        px(ox + 18.5 * s, oy + 32 * s, 3.5 * s, 2.5 * s, "#141414");
+      } else if (mode === 1) {
+        const ox = 115, oy = 76, s = 6.5;
+        px(ox + 37 * s, oy + 2 * s, 4 * s, 3 * s, "#DC2626");
+        px(ox + 42 * s, oy + 2 * s, 4 * s, 3 * s, "#DC2626");
+        px(ox + 36 * s, oy + 4 * s, 11 * s, 4 * s, "#DC2626");
+        px(ox + 38 * s, oy + 8 * s, 7 * s, 3 * s, "#DC2626");
+        px(ox + 40 * s, oy + 11 * s, 3 * s, 2 * s, "#DC2626");
+        px(ox + 10 * s, oy + 13 * s, 21 * s, 21 * s, "#141414");
+        px(ox + 11 * s, oy + 14 * s, 19 * s, 19 * s, "#FFFFFF");
+        px(ox + 15 * s, oy + 5 * s, 4 * s, 4 * s, "#FFFFFF");
+        px(ox + 14 * s, oy + 8 * s, 9 * s, 6 * s, "#DC2626");
+        px(ox + 13 * s, oy + 13 * s, 12 * s, 3 * s, "#F8FAFC");
+        px(ox + 17 * s, oy + 16 * s, 1.8 * s, 4 * s, "#A7B0B8");
+        px(ox + 20 * s, oy + 16 * s, 1.8 * s, 4 * s, "#A7B0B8");
+        px(ox + 23 * s, oy + 16 * s, 1.8 * s, 4 * s, "#A7B0B8");
+        px(ox + 4 * s, oy + 21 * s, 5 * s, 1.5 * s, "#141414");
+        px(ox + 31 * s, oy + 21 * s, 5 * s, 1.5 * s, "#141414");
+        px(ox + 12 * s, oy + 24 * s, 2.8 * s, 2 * s, "#F9A8D4");
+        px(ox + 26 * s, oy + 24 * s, 2.8 * s, 2 * s, "#F9A8D4");
+        px(ox + 16 * s, oy + 24 * s, 2 * s, 2 * s, "#141414");
+        px(ox + 23 * s, oy + 24 * s, 2 * s, 2 * s, "#141414");
+        px(ox + 5 * s, oy + 24 * s, 5.5 * s, 9 * s, "#64748B");
+        px(ox + 6 * s, oy + 26 * s, 3.5 * s, 6 * s, "#F8FAFC");
+        px(ox + 15 * s, oy + 28 * s, 8 * s, 6 * s, "#92400E");
+        px(ox + 17 * s, oy + 30 * s, 1.6 * s, 1.6 * s, "#451A03");
+        px(ox + 20 * s, oy + 31 * s, 1.6 * s, 1.6 * s, "#451A03");
+        px(ox + 39 * s, oy + 17 * s, 3 * s, 6 * s, "#D6C79C");
+        px(ox + 36 * s, oy + 24 * s, 8 * s, 6 * s, "#C68B59");
+        px(ox + 35 * s, oy + 26 * s, 2.5 * s, 2.5 * s, "#DC2626");
+        px(ox + 37 * s, oy + 30 * s, 9 * s, 5 * s, "#C68B59");
+      } else {
+        const ox = 152, oy = 56, s = 6.2;
+        px(ox + 16 * s, oy + 1 * s, 5 * s, 5 * s, "#141414");
+        px(ox + 17 * s, oy + 2 * s, 3 * s, 3 * s, "#FACC15");
+        px(ox + 12 * s, oy + 2 * s, 2.5 * s, 1.5 * s, "#FDE047");
+        px(ox + 23 * s, oy + 1 * s, 2.5 * s, 1.5 * s, "#FDE047");
+        const layers = [[13, 6, 12, 5], [9, 11, 20, 6], [6, 17, 26, 7], [4, 24, 30, 7]];
+        layers.forEach(([x, y, w, h]) => {
+          px(ox + x * s, oy + y * s, w * s, h * s, "#166534");
+          px(ox + (x + 1) * s, oy + (y + 1) * s, (w - 2) * s, (h - 2) * s, "#16A34A");
+        });
+        px(ox + 11 * s, oy + 15 * s, 16 * s, 11 * s, "#141414");
+        px(ox + 12 * s, oy + 16 * s, 14 * s, 9 * s, "#FFFFFF");
+        px(ox + 16 * s, oy + 16 * s, 1.6 * s, 3.2 * s, "#A7B0B8");
+        px(ox + 19 * s, oy + 16 * s, 1.6 * s, 3.2 * s, "#A7B0B8");
+        px(ox + 22 * s, oy + 16 * s, 1.6 * s, 3.2 * s, "#A7B0B8");
+        px(ox + 15 * s, oy + 21 * s, 1.8 * s, 1.8 * s, "#141414");
+        px(ox + 22 * s, oy + 21 * s, 1.8 * s, 1.8 * s, "#141414");
+        px(ox + 13 * s, oy + 22 * s, 2.2 * s, 1.8 * s, "#F9A8D4");
+        px(ox + 24 * s, oy + 22 * s, 2.2 * s, 1.8 * s, "#F9A8D4");
+        const bulbs = [
+          [13, 10, "#FACC15"], [24, 11, "#EF4444"], [18, 13, "#38BDF8"],
+          [9, 14, "#FB923C"], [27, 16, "#F472B6"], [8, 25, "#4ADE80"],
+          [18, 26, "#38BDF8"], [24, 26, "#FB923C"], [28, 28, "#EF4444"]
+        ];
+        bulbs.forEach(([bx, by, col]) => px(ox + bx * s, oy + by * s, 3 * s, 3 * s, col));
+        px(ox + 12 * s, oy + 31 * s, 3.5 * s, 3 * s, "#141414");
+        px(ox + 23 * s, oy + 31 * s, 3.5 * s, 3 * s, "#141414");
+      }
+
+      return c.toDataURL("image/png");
+    }
+
+    const DEFAULT_CARDS = [
+      {
+        id: "default-1",
+        isDefault: true,
+        order: 0,
+        date: "Dec 25, 2026",
+        caption: "Wrapped with love & holiday cheer",
+        title: "Merry Christmas, My Friends",
+        message: "Thank you for every late-night laugh, random hangout, and honest conversation throughout 2026. Having friends like you makes every ordinary day feel worth remembering.",
+        photo: createWinterArtDataUrl(0)
+      },
+      {
+        id: "default-2",
+        isDefault: true,
+        order: 1,
+        date: "Winter 2026",
+        caption: "Cookies, milk & cozy memories",
+        title: "Grateful for Our Squad",
+        message: "No matter how busy life gets or where our schedules take us next year, I hope this little Christmas vault reminds you that you always have someone cheering for you.",
+        photo: createWinterArtDataUrl(1)
+      },
+      {
+        id: "default-3",
+        isDefault: true,
+        order: 2,
+        date: "New Year Ahead",
+        caption: "Shining bright into 2027",
+        title: "Wishing You Peace & Joy",
+        message: "May your holidays be filled with good music, warm food, and restful nights. Let's make 2027 an unforgettable chapter together!",
+        photo: createWinterArtDataUrl(2)
+      }
+    ];
+
+    const LOCAL_CARDS_KEY = "rian_christmas_custom_cards_v1";
+    let customCards = [];
+    let allCards = [...DEFAULT_CARDS];
+    let currentCardIndex = 0;
+
+    let db = null;
+    let cardsCollectionRef = null;
+    let sharedAudioDocRef = null;
+    let sharedAudioChunksColRef = null;
+    let unsubscribeAudioChunks = null;
+    let activeRemoteAudioStamp = 0;
+
+    function loadLocalCustomCards() {
+      try {
+        const raw = localStorage.getItem(LOCAL_CARDS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) customCards = parsed;
+        }
+      } catch (e) {
+        customCards = [];
+      }
+    }
+
+    function saveLocalCustomCards() {
+      try {
+        localStorage.setItem(LOCAL_CARDS_KEY, JSON.stringify(customCards));
+      } catch (e) {}
+    }
+
+    function rebuildAllCards() {
+      const sortedCustom = [...customCards].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+      allCards = [...sortedCustom, ...DEFAULT_CARDS];
+      if (currentCardIndex >= allCards.length) {
+        currentCardIndex = Math.max(0, allCards.length - 1);
+      }
+      renderActiveCard();
+      renderGallery();
+    }
+
+    const holidayAudioEl = document.getElementById("holiday-audio-el");
+    const audioFileInput = document.getElementById("audio-file-input");
+    const AUDIO_DB_NAME = "rian_christmas_audio_db";
+    const AUDIO_STORE_NAME = "tracks";
+    let uploadedAudioUrl = "";
+
+    function applyAudioBufferToPlayer(arrayBuffer, mimeType = "audio/mpeg", autoStart = true) {
+      if (!arrayBuffer || !holidayAudioEl) return;
+      if (uploadedAudioUrl) URL.revokeObjectURL(uploadedAudioUrl);
+      uploadedAudioUrl = URL.createObjectURL(new Blob([arrayBuffer], { type: mimeType }));
+      holidayAudioEl.src = uploadedAudioUrl;
+      holidayAudioEl.defaultPlaybackRate = 1.0;
+      holidayAudioEl.playbackRate = 1.0;
+      holidayAudioEl.preservesPitch = true;
+      holidayAudioEl.load();
+      if (autoStart && !userManuallyPaused) {
+        holidayAudioEl.play().catch(() => {});
+      }
+    }
+
+    function base64ToArrayBuffer(base64) {
+      const binary = atob(base64);
+      const len = binary.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return bytes.buffer;
+    }
+
+    function arrayBufferToBase64(buffer) {
+      const bytes = new Uint8Array(buffer);
+      let binary = "";
+      const step = 0x8000;
+      for (let i = 0; i < bytes.length; i += step) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + step));
+      }
+      return btoa(binary);
+    }
+
+    async function initFirebaseSync() {
+      loadLocalCustomCards();
+      rebuildAllCards();
+
+      try {
+        if (typeof __firebase_config !== "undefined" && __firebase_config) {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          const auth = getAuth(app);
+          db = getFirestore(app);
+          const appId = typeof __app_id !== "undefined" ? __app_id : "default-christmas-vault";
+
+          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+
+          // 1. Real-time Greeting Cards Listener
+          cardsCollectionRef = collection(db, "artifacts", appId, "public", "data", "greeting_cards");
+          onSnapshot(cardsCollectionRef, (snap) => {
+            const loaded = [];
+            snap.forEach((docSnap) => {
+              loaded.push({ id: docSnap.id, isDefault: false, ...docSnap.data() });
+            });
+            customCards = loaded;
+            saveLocalCustomCards();
+            rebuildAllCards();
+          }, () => {});
+
+          // 2. Real-time Owner Audio Broadcast Listener
+          sharedAudioDocRef = doc(db, "artifacts", appId, "public", "data", "vault_audio", "main_track");
+          sharedAudioChunksColRef = collection(db, "artifacts", appId, "public", "data", "vault_audio_chunks");
+
+          onSnapshot(sharedAudioDocRef, (metaSnap) => {
+            if (!metaSnap.exists()) return;
+            const meta = metaSnap.data();
+            if (!meta || !meta.updatedAt || meta.updatedAt === activeRemoteAudioStamp) return;
+
+            if (unsubscribeAudioChunks) {
+              unsubscribeAudioChunks();
+              unsubscribeAudioChunks = null;
+            }
+
+            unsubscribeAudioChunks = onSnapshot(sharedAudioChunksColRef, (chunksSnap) => {
+              const matchedChunks = [];
+              chunksSnap.forEach((cDoc) => {
+                const d = cDoc.data();
+                if (d && d.trackStamp === meta.updatedAt) {
+                  matchedChunks.push(d);
+                }
+              });
+              if (matchedChunks.length === meta.totalChunks && meta.totalChunks > 0) {
+                if (unsubscribeAudioChunks) {
+                  unsubscribeAudioChunks();
+                  unsubscribeAudioChunks = null;
+                }
+                matchedChunks.sort((a, b) => a.index - b.index);
+                const fullBase64 = matchedChunks.map((c) => c.data).join("");
+                try {
+                  const buf = base64ToArrayBuffer(fullBase64);
+                  activeRemoteAudioStamp = meta.updatedAt;
+                  applyAudioBufferToPlayer(buf, meta.mimeType || "audio/mpeg", true);
+                  saveAudioToIDB(buf, meta.mimeType || "audio/mpeg", meta.name || "Last Christmas.mp3");
+                } catch (err) {}
+              }
+            }, () => {});
+          }, () => {});
+        }
+      } catch (e) {}
+    }
+    initFirebaseSync();
+
+    // =========================================================================
+    // 5. OWNER REAL-TIME AUDIO BROADCAST & CARD MANAGEMENT
+    // =========================================================================
+    window.triggerAudioUploadPicker = function () {
+      if (!isPreviewMode) return;
+      audioFileInput?.click();
+    };
+
+    function openAudioIDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error("No IDB"));
+        const req = indexedDB.open(AUDIO_DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const dbInstance = req.result;
+          if (!dbInstance.objectStoreNames.contains(AUDIO_STORE_NAME)) {
+            dbInstance.createObjectStore(AUDIO_STORE_NAME);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveAudioToIDB(buffer, type, name) {
+      try {
+        const idb = await openAudioIDB();
+        const tx = idb.transaction(AUDIO_STORE_NAME, "readwrite");
+        tx.objectStore(AUDIO_STORE_NAME).put({ buffer, type, name }, "main_track");
+      } catch (e) {}
+    }
+
+    async function loadSavedAudioFromIDB() {
+      let loaded = false;
+      try {
+        const idb = await openAudioIDB();
+        const tx = idb.transaction(AUDIO_STORE_NAME, "readonly");
+        const req = tx.objectStore(AUDIO_STORE_NAME).get("main_track");
+        await new Promise((resolve) => {
+          req.onsuccess = () => {
+            const record = req.result;
+            if (record && record.buffer) {
+              applyAudioBufferToPlayer(record.buffer, record.type || "audio/mpeg", true);
+              loaded = true;
+            }
+            resolve();
+          };
+          req.onerror = () => resolve();
+        });
+      } catch (e) {}
+
+      if (!loaded && holidayAudioEl && !holidayAudioEl.src) {
+        holidayAudioEl.src = "./Wham! - Last Christmas (Official Video).mp3";
+        holidayAudioEl.defaultPlaybackRate = 1.0;
+        holidayAudioEl.playbackRate = 1.0;
+        holidayAudioEl.load();
+        attemptAutoplayOnEntry();
+      }
+    }
+    loadSavedAudioFromIDB();
+
+    if (audioFileInput) {
+      audioFileInput.addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file || !isPreviewMode) return;
+        try {
+          const buffer = await file.arrayBuffer();
+          const mimeType = file.type || "audio/mpeg";
+          userManuallyPaused = false;
+          applyAudioBufferToPlayer(buffer, mimeType, true);
+          await saveAudioToIDB(buffer, mimeType, file.name);
+
+          if (sharedAudioDocRef && sharedAudioChunksColRef && db) {
+            showToast("Syncing audio to all visitors...");
+            const b64 = arrayBufferToBase64(buffer);
+            const chunkSize = 700000;
+            const totalChunks = Math.ceil(b64.length / chunkSize);
+            const trackStamp = Date.now();
+            activeRemoteAudioStamp = trackStamp;
+
+            const appId = typeof __app_id !== "undefined" ? __app_id : "default-christmas-vault";
+            for (let idx = 0; idx < totalChunks; idx++) {
+              const slice = b64.slice(idx * chunkSize, (idx + 1) * chunkSize);
+              await setDoc(doc(db, "artifacts", appId, "public", "data", "vault_audio_chunks", `chunk_${idx}`), {
+                trackStamp,
+                index: idx,
+                data: slice
+              });
+            }
+            await setDoc(sharedAudioDocRef, {
+              name: file.name,
+              mimeType,
+              totalChunks,
+              updatedAt: trackStamp
+            });
+            showToast("Audio synced live for everyone!");
+          } else {
+            showToast("Audio ready & playing");
+          }
+        } catch (err) {
+          showToast("Audio loaded locally");
+        }
+      });
+    }
+
+    window.deleteCustomCard = async function (cardId) {
+      if (!isPreviewMode) return;
+      try {
+        if (cardsCollectionRef && !cardId.startsWith("local-")) {
+          await deleteDoc(doc(cardsCollectionRef, cardId));
+        } else {
+          customCards = customCards.filter((c) => c.id !== cardId);
+          saveLocalCustomCards();
+          rebuildAllCards();
+        }
+        showToast("Card removed");
+      } catch (e) {
+        customCards = customCards.filter((c) => c.id !== cardId);
+        saveLocalCustomCards();
+        rebuildAllCards();
+      }
+    };
+
+    window.moveCustomCard = async function (indexInCustom, direction) {
+      if (!isPreviewMode) return;
+      const sorted = [...customCards].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+      const targetIdx = indexInCustom + direction;
+      if (targetIdx < 0 || targetIdx >= sorted.length) return;
+
+      const temp = sorted[indexInCustom];
+      sorted[indexInCustom] = sorted[targetIdx];
+      sorted[targetIdx] = temp;
+      sorted.forEach((item, idx) => { item.order = idx; });
+
+      customCards = sorted;
+      saveLocalCustomCards();
+      rebuildAllCards();
+
+      if (cardsCollectionRef) {
+        try {
+          await Promise.all(
+            sorted
+              .filter((c) => !c.id.startsWith("local-"))
+              .map((c) => updateDoc(doc(cardsCollectionRef, c.id), { order: c.order }))
+          );
+        } catch (e) {}
+      }
+    };
+
+    // =========================================================================
+    // 6. SWIPEABLE GREETING CARD DECK RENDERER & GALLERY
+    // =========================================================================
+    window.setDeckView = function (view) {
+      const cardsWrap = document.getElementById("cards-deck-wrapper");
+      const treeOverlay = document.getElementById("tree-fullscreen-overlay");
+      const bottomControls = document.getElementById("cards-bottom-controls");
+      const tabCards = document.getElementById("tab-cards-btn");
+      const tabTree = document.getElementById("tab-tree-btn");
+
+      if (view === "tree") {
+        cardsWrap.classList.add("hidden");
+        bottomControls.classList.add("hidden");
+        treeOverlay.classList.remove("hidden");
+        tabTree.className = "tap-btn px-3.5 py-1.5 rounded-full bg-[#8FA382] text-[#121412] text-[11px] font-bold cursor-pointer";
+        tabCards.className = "tap-btn px-3.5 py-1.5 rounded-full text-white/85 hover:text-white text-[11px] font-semibold cursor-pointer";
+      } else {
+        treeOverlay.classList.add("hidden");
+        cardsWrap.classList.remove("hidden");
+        bottomControls.classList.remove("hidden");
+        tabCards.className = "tap-btn px-3.5 py-1.5 rounded-full bg-[#8FA382] text-[#121412] text-[11px] font-bold cursor-pointer";
+        tabTree.className = "tap-btn px-3.5 py-1.5 rounded-full text-white/85 hover:text-white text-[11px] font-semibold cursor-pointer";
+      }
+    };
+
+    function renderActiveCard(animDir = 0) {
+      if (!allCards.length) return;
+      const card = allCards[currentCardIndex] || allCards[0];
+      const cardEl = document.getElementById("active-greeting-card");
+
+      if (animDir !== 0 && cardEl) {
+        cardEl.style.transition = "none";
+        cardEl.style.transform = `translate3d(${animDir * 24}px, 0, 0) rotate(${animDir * 1.5}deg) scale(0.985)`;
+        cardEl.style.opacity = "0.55";
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            cardEl.style.transition = "transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease";
+            cardEl.style.transform = "translate3d(0px, 0px, 0px) rotate(0deg) scale(1)";
+            cardEl.style.opacity = "1";
+          });
+        });
+      }
+
+      document.getElementById("card-photo").src = card.photo;
+      document.getElementById("card-date").textContent = card.date;
+      document.getElementById("card-counter").textContent = `${currentCardIndex + 1} / ${allCards.length}`;
+      document.getElementById("card-caption").textContent = card.caption;
+      document.getElementById("card-title").textContent = card.title;
+      document.getElementById("card-message").textContent = card.message;
+
+      const dotsWrap = document.getElementById("pagination-dots");
+      dotsWrap.innerHTML = allCards
+        .map((_, idx) => {
+          const active = idx === currentCardIndex;
+          return `<button type="button" onclick="jumpToSlide(${idx})" aria-label="Slide ${idx + 1}" class="h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+            active ? "w-5 bg-[#9FB392]" : "w-1.5 bg-white/35 hover:bg-white/65"
+          }"></button>`;
+        })
+        .join("");
+    }
+
+    window.jumpToSlide = function (idx) {
+      const dir = idx > currentCardIndex ? 1 : -1;
+      currentCardIndex = idx;
+      renderActiveCard(dir);
+    };
+
+    window.nextSlide = function () {
+      currentCardIndex = (currentCardIndex + 1) % allCards.length;
+      renderActiveCard(1);
+    };
+
+    window.prevSlide = function () {
+      currentCardIndex = (currentCardIndex - 1 + allCards.length) % allCards.length;
+      renderActiveCard(-1);
+    };
+
+    const activeCardEl = document.getElementById("active-greeting-card");
+    let cardPointerId = null;
+    let cardStartX = 0;
+    let cardDeltaX = 0;
+
+    if (activeCardEl) {
+      activeCardEl.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button")) return;
+        cardPointerId = e.pointerId;
+        cardStartX = e.clientX;
+        cardDeltaX = 0;
+        activeCardEl.classList.add("dragging");
+        try { activeCardEl.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+
+      activeCardEl.addEventListener("pointermove", (e) => {
+        if (e.pointerId !== cardPointerId) return;
+        cardDeltaX = e.clientX - cardStartX;
+        activeCardEl.style.transform = `translate3d(${cardDeltaX}px, 0, 0) rotate(${cardDeltaX * 0.03}deg)`;
+      });
+
+      function endCardSwipe(e) {
+        if (e.pointerId !== cardPointerId) return;
+        cardPointerId = null;
+        activeCardEl.classList.remove("dragging");
+        if (cardDeltaX <= -60) nextSlide();
+        else if (cardDeltaX >= 60) prevSlide();
+        else activeCardEl.style.transform = "translate3d(0px, 0px, 0px) rotate(0deg)";
+      }
+      activeCardEl.addEventListener("pointerup", endCardSwipe);
+      activeCardEl.addEventListener("pointercancel", endCardSwipe);
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById("gallery-grid");
+      const countEl = document.getElementById("gallery-count");
+      if (!grid) return;
+
+      countEl.textContent = `${allCards.length} cards by Rian`;
+      const sortedCustom = [...customCards].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+
+      grid.innerHTML = allCards
+        .map((card, idx) => {
+          const customIdx = sortedCustom.findIndex((c) => c.id === card.id);
+          const ownerControls =
+            isPreviewMode && !card.isDefault
+              ? `<div class="flex items-center gap-1.5 mt-2.5 pt-2.5 border-t border-black/10">
+                  <button type="button" onclick="event.stopPropagation(); moveCustomCard(${customIdx}, -1)" class="tap-btn px-2.5 py-1 rounded-full bg-black/10 text-[10px] font-bold hover:bg-black/15 cursor-pointer">Move Up</button>
+                  <button type="button" onclick="event.stopPropagation(); moveCustomCard(${customIdx}, 1)" class="tap-btn px-2.5 py-1 rounded-full bg-black/10 text-[10px] font-bold hover:bg-black/15 cursor-pointer">Move Down</button>
+                  <button type="button" onclick="event.stopPropagation(); deleteCustomCard('${card.id}')" class="tap-btn ml-auto px-2.5 py-1 rounded-full bg-red-600/15 text-red-700 text-[10px] font-bold hover:bg-red-600/25 cursor-pointer">Delete</button>
+                </div>`
+              : "";
+
+          return `
+            <div onclick="currentCardIndex=${idx}; renderActiveCard(); goToScreen('screen-cards'); setDeckView('cards');" class="bento-cream rounded-[26px] p-3 flex flex-col cursor-pointer transition duration-200 hover:scale-[1.012] active:scale-[0.985]">
+              <div class="flex gap-3 items-center">
+                <img src="${card.photo}" alt="${card.title}" class="w-20 h-20 rounded-[18px] object-cover bg-[#E1E7DC] shrink-0" />
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#555A51]">${card.date}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#8FA382]/30 text-[#121412]">#${idx + 1}</span>
+                  </div>
+                  <h3 class="text-sm font-extrabold text-[#121412] truncate mt-0.5">${card.title}</h3>
+                  <p class="text-xs text-[#4F544B] line-clamp-2 mt-0.5 leading-relaxed">${card.message}</p>
+                </div>
+              </div>
+              ${ownerControls}
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    // =========================================================================
+    // 7. NAVIGATION, ENTRANCE TEXT ANIMATION & NATIVE AUDIO PLAYBACK
+    // =========================================================================
+    window.goToScreen = function (targetId) {
+      const order = ["screen-gate", "screen-cards", "screen-gallery"];
+      const targetIdx = order.indexOf(targetId);
+
+      order.forEach((id, idx) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove("screen-active", "screen-hidden-left", "screen-hidden-right");
+        if (id === targetId) {
+          el.classList.add("screen-active");
+          el.scrollTop = 0;
+        } else if (idx < targetIdx) {
+          el.classList.add("screen-hidden-left");
+        } else {
+          el.classList.add("screen-hidden-right");
+        }
+      });
+    };
+
+    function playEntranceTextAnimation() {
+      const overlay = document.getElementById("entrance-text-overlay");
+      const inner = document.getElementById("entrance-text-inner");
+      if (!overlay || !inner) return;
+
+      overlay.classList.remove("hidden", "entrance-backdrop-active");
+      inner.classList.remove("entrance-text-active");
+      void overlay.offsetWidth;
+      overlay.classList.add("entrance-backdrop-active");
+      inner.classList.add("entrance-text-active");
+
+      setTimeout(() => {
+        overlay.classList.add("hidden");
+      }, 2850);
+    }
+
+    function updateMusicButtonsUI(playing) {
+      const labelEl = document.getElementById("music-pill-text");
+      const treeMusicBtn = document.getElementById("tree-music-btn");
+      const eqBars = document.querySelectorAll("#music-eq .eq-bar");
+
+      if (playing) {
+        if (labelEl) labelEl.textContent = "Pause Music";
+        if (treeMusicBtn) treeMusicBtn.textContent = "Pause Music";
+        eqBars.forEach((b, i) => (b.style.height = i === 1 ? "12px" : "8px"));
+      } else {
+        if (labelEl) labelEl.textContent = "Play Music";
+        if (treeMusicBtn) treeMusicBtn.textContent = "Play Music";
+        eqBars.forEach((b, i) => (b.style.height = i === 1 ? "10px" : "6px"));
+      }
+    }
+
+    if (holidayAudioEl) {
+      holidayAudioEl.addEventListener("play", () => updateMusicButtonsUI(true));
+      holidayAudioEl.addEventListener("pause", () => updateMusicButtonsUI(false));
+      holidayAudioEl.addEventListener("canplay", () => attemptAutoplayOnEntry());
+    }
+
+    window.toggleHolidayMusic = async function () {
+      if (!holidayAudioEl) return;
+      if (!holidayAudioEl.paused) {
+        userManuallyPaused = true;
+        holidayAudioEl.pause();
+        return;
+      }
+      userManuallyPaused = false;
+      try {
+        holidayAudioEl.defaultPlaybackRate = 1.0;
+        holidayAudioEl.playbackRate = 1.0;
+        await holidayAudioEl.play();
+      } catch (e) {
+        updateMusicButtonsUI(false);
+      }
+    };
+
+    function attemptAutoplayOnEntry() {
+      if (userManuallyPaused || !holidayAudioEl || !holidayAudioEl.src || !holidayAudioEl.paused) return;
+      holidayAudioEl.defaultPlaybackRate = 1.0;
+      holidayAudioEl.playbackRate = 1.0;
+      holidayAudioEl.play().catch(() => {});
+    }
+
+    if (document.readyState === "complete") {
+      attemptAutoplayOnEntry();
+    } else {
+      window.addEventListener("load", attemptAutoplayOnEntry);
+    }
+
+    ["pointerdown", "touchstart", "touchend", "click", "keydown"].forEach((evtName) => {
+      document.addEventListener(evtName, () => {
+        attemptAutoplayOnEntry();
+      }, { capture: true, passive: true });
+    });
+
+    window.addEventListener("resize", () => {
+      setSliderX(0);
+    });
+
+    // =========================================================================
+    // 8. TOAST HELPER
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const toastEl = document.getElementById("toast");
+      const toastMsgEl = document.getElementById("toast-msg");
+      if (!toastEl || !toastMsgEl) return;
+
+      toastMsgEl.textContent = msg;
+      toastEl.classList.remove("opacity-0", "-translate-y-3");
+      toastEl.classList.add("opacity-100", "translate-y-0");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("opacity-100", "translate-y-0");
+        toastEl.classList.add("opacity-0", "-translate-y-3");
+      }, 2600);
+    }
+    window.showToast = showToast;
+  </script>
+</body>
+</html>
